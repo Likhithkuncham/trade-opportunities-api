@@ -1,41 +1,30 @@
-from google import genai
 import os
+import google.generativeai as genai
 from dotenv import load_dotenv
 
-# load environment variables
 load_dotenv()
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
+model = genai.GenerativeModel("gemini-2.5-flash")
 
 def analyze_market(sector, news_data):
 
     prompt = f"""
-You are a financial market analyst.
+    You are a financial market analyst.
 
-Analyze the Indian {sector} sector using the following information:
+    Analyze the Indian {sector} sector using the following information:
 
-{news_data}
+    {news_data}
 
-Create a structured report with:
+    Provide:
+    - Market Overview
+    - Opportunities
+    - Risks
+    - Future Outlook
+    - Trade Insights
+    """
 
-1. Market Overview
-2. Opportunities
-3. Risks
-4. Future Outlook
-5. Trade Insights
+    response = model.generate_content(prompt)
 
-Return the response in markdown format.
-"""
-
-    try:
-
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
-        )
-
-        return response.text
-
-    except Exception as e:
-        return f"AI analysis failed: {str(e)}"
+    return response.text

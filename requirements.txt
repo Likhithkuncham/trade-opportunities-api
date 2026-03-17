@@ -1,6 +1,7 @@
 fastapi
 uvicorn
 requests
+feedparser
 python-dotenv
 google-generativeai
 slowapi
